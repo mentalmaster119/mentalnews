@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ],
+  "compilerOptions": {
+    "paths": {
+      "convex/react": ["./src/lib/convex-mock.tsx"],
+      "@/convex/*": ["./convex/*"],
+      "@/*": ["./src/*"]
+    }
+  }
+}

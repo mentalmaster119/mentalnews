@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper to check if document belongs to the authenticated user
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Users collection rules
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && isOwner(userId);
+    }
+
+    // Generic rule for collections associated with a userId field
+    match /contents/{document} {
+      allow read, write: if isAuthenticated() && isOwner(resource.data.userId || request.resource.data.userId);
+    }
+    match /snsPosts/{document} {
+      allow read, write: if isAuthenticated() && isOwner(resource.data.userId || request.resource.data.userId);
+    }
+    match /newsletters/{document} {
+      allow read, write: if isAuthenticated() && isOwner(resource.data.userId || request.resource.data.userId);
+    }
+    match /subscribers/{document} {
+      allow read, write: if isAuthenticated() && isOwner(resource.data.userId || request.resource.data.userId);
+    }
+    match /calendarEvents/{document} {
+      allow read, write: if isAuthenticated() && isOwner(resource.data.userId || request.resource.data.userId);
+    }
+    match /settings/{document} {
+      allow read, write: if isAuthenticated() && isOwner(resource.data.userId || request.resource.data.userId);
+    }
+  }
+}
